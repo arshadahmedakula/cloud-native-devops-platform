@@ -1,0 +1,6 @@
+services:
+  product-catalog:
+    deploy:
+      resources:
+        limits:
+          memory: 256M

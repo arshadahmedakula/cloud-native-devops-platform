@@ -1,0 +1,7 @@
+for file in backend.tf provider.tf main.tf namespace.tf product-catalog.tf; do
+  echo "========== $file =========="
+  cat "$file"
+  echo
+done.terraform/
+*.tfstate
+*.tfstate.*

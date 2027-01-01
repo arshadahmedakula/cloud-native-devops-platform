@@ -1,0 +1,23 @@
+
+services:
+  product-catalog:
+    image: arshadahmedakula/product-catalog:v1
+    pull_policy: never
+    ports:
+      - "8088:8088"
+
+  recommendation:
+    image: arshadahmedakula/recommendation:v1
+    pull_policy: never
+    ports:
+      - "9001:9001"
+    environment:
+      PRODUCT_CATALOG_ADDR: product-catalog:8088
+    depends_on:
+      - product-catalog
+
+  ad-service:
+    image: arshadahmedakula/ad-service:v1
+    pull_policy: never
+    ports:
+      - "9099:9099"
