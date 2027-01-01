@@ -1,141 +1,280 @@
-**Note:** This project is a fork of `opentelemetry-demo`. Thanks to the team and contributors for opensourcing this wonderful demo project. Definitely one of the best on internet.
+# 🚀 Cloud Native DevOps Platform
 
-<!-- markdownlint-disable-next-line -->
-# <img src="https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png" alt="OTel logo" width="45"> OpenTelemetry Demo
+\<p align="center">
+&#x20; \<img src="[https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png](https://opentelemetry.io/img/logos/opentelemetry-logo-nav.png)" width="75" alt="OpenTelemetry Logo"/>
+\</p>
 
-[![Slack](https://img.shields.io/badge/slack-@cncf/otel/demo-brightgreen.svg?logo=slack)](https://cloud-native.slack.com/archives/C03B4CWV4DA)
-[![Version](https://img.shields.io/github/v/release/open-telemetry/opentelemetry-demo?color=blueviolet)](https://github.com/open-telemetry/opentelemetry-demo/releases)
-[![Commits](https://img.shields.io/github/commits-since/open-telemetry/opentelemetry-demo/latest?color=ff69b4&include_prereleases)](https://github.com/open-telemetry/opentelemetry-demo/graphs/commit-activity)
-[![Downloads](https://img.shields.io/docker/pulls/otel/demo)](https://hub.docker.com/r/otel/demo)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?color=red)](https://github.com/open-telemetry/opentelemetry-demo/blob/main/LICENSE)
-[![Integration Tests](https://github.com/open-telemetry/opentelemetry-demo/actions/workflows/run-integration-tests.yml/badge.svg)](https://github.com/open-telemetry/opentelemetry-demo/actions/workflows/run-integration-tests.yml)
-[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/opentelemetry-demo)](https://artifacthub.io/packages/helm/opentelemetry-helm/opentelemetry-demo)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/9247/badge)](https://www.bestpractices.dev/en/projects/9247)
+\<h3 align="center">Building • Deploying • Automating • Observing\</h3>
 
-## Welcome to the OpenTelemetry Astronomy Shop Demo
+\<p align="center">
+&#x20; A hands-on Cloud Native DevOps project exploring containerization, Kubernetes, Infrastructure as Code, CI/CD, and observability.
+\</p>
 
-This repository contains the OpenTelemetry Astronomy Shop, a microservice-based
-distributed system intended to illustrate the implementation of OpenTelemetry in
-a near real-world environment.
+\<p align="center">
+&#x20; \<a href="[https://github.com/arshadahmedakula/cloud-native-devops-platform](https://github.com/arshadahmedakula/cloud-native-devops-platform)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository"/>
+&#x20; \</a>
+&#x20; \<img src="[https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" alt="Docker"/>
+&#x20; \<img src="[https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge\&logo=kubernetes\&logoColor=white)" alt="Kubernetes"/>
+&#x20; \<img src="[https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge\&logo=terraform\&logoColor=white)" alt="Terraform"/>
+&#x20; \<img src="[https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge\&logo=github-actions\&logoColor=white)" alt="GitHub Actions"/>
+&#x20; \<img src="[https://img.shields.io/badge/OpenTelemetry-000000?style=for-the-badge&logo=opentelemetry&logoColor=white](https://img.shields.io/badge/OpenTelemetry-000000?style=for-the-badge\&logo=opentelemetry\&logoColor=white)" alt="OpenTelemetry"/>
+\</p>
 
-Our goals are threefold:
+---
 
-- Provide a realistic example of a distributed system that can be used to
-  demonstrate OpenTelemetry instrumentation and observability.
-- Build a base for vendors, tooling authors, and others to extend and
-  demonstrate their OpenTelemetry integrations.
-- Create a living example for OpenTelemetry contributors to use for testing new
-  versions of the API, SDK, and other components or enhancements.
+## 🌟 About The Project
 
-We've already made [huge
-progress](https://github.com/open-telemetry/opentelemetry-demo/blob/main/CHANGELOG.md),
-and development is ongoing. We hope to represent the full feature set of
-OpenTelemetry across its languages in the future.
+Welcome to my **Cloud Native DevOps Platform**!
 
-If you'd like to help (**which we would love**), check out our [contributing
-guidance](./CONTRIBUTING.md).
+This repository is based on the [OpenTelemetry Astronomy Shop Demo](https://github.com/open-telemetry/opentelemetry-demo), a microservices-based distributed application simulating an online shopping platform.
 
-If you'd like to extend this demo or maintain a fork of it, read our
-[fork guidance](https://opentelemetry.io/docs/demo/forking/).
+I use this application as a foundation to gain hands-on experience with modern DevOps practices and cloud-native technologies.
 
-## Quick start
+### 🎯 Project Goals
 
-You can be up and running with the demo in a few minutes. Check out the docs for
-your preferred deployment method:
+- 🐳 Containerize and manage microservices using Docker.
+- 🔗 Orchestrate multi-container applications using Docker Compose.
+- ☸️ Deploy and manage applications using Kubernetes.
+- 🏗️ Automate infrastructure provisioning using Terraform.
+- ⚙️ Explore CI/CD automation with GitHub Actions.
+- 📊 Understand application monitoring and distributed tracing.
+- 🔍 Practise real-world troubleshooting and deployment workflows.
 
-- [Docker](https://opentelemetry.io/docs/demo/docker_deployment/)
-- [Kubernetes](https://opentelemetry.io/docs/demo/kubernetes_deployment/)
+---
 
-## Documentation
+## 🛠️ Technology Stack
 
-For detailed documentation, see [Demo Documentation][docs]. If you're curious
-about a specific feature, the [docs landing page][docs] can point you in the
-right direction.
+\<p align="center">
+&#x20; \<img src="[https://skillicons.dev/icons?i=docker,kubernetes,terraform,githubactions,git,github,linux,aws,go,python,java,js,ts](https://skillicons.dev/icons?i=docker,kubernetes,terraform,githubactions,git,github,linux,aws,go,python,java,js,ts)" alt="Technology stack icons"/>
+\</p>
 
-## Demos featuring the Astronomy Shop
+| Area                    | Technologies                                       |
+| ----------------------- | -------------------------------------------------- |
+| Containerization        | Docker, Docker Compose                             |
+| Container Orchestration | Kubernetes, kind                                   |
+| Infrastructure as Code  | Terraform                                          |
+| CI/CD                   | GitHub Actions                                     |
+| Observability           | OpenTelemetry, Grafana, Jaeger, Prometheus         |
+| Programming             | Go, Python, Java, JavaScript, TypeScript, C#, Rust |
+| Version Control         | Git, GitHub                                        |
 
-We welcome any vendor to fork the project to demonstrate their services and
-adding a link below. The community is committed to maintaining the project and
-keeping it up to date for you.
+---
 
-|                           |                |                                  |
-|---------------------------|----------------|----------------------------------|
-| [AlibabaCloud LogService] | [Elastic]      | [OpenSearch]                     |
-| [AppDynamics]             | [Google Cloud] | [Sentry]                         |
-| [Aspecto]                 | [Grafana Labs] | [ServiceNow Cloud Observability] |
-| [Axiom]                   | [Guance]       | [Splunk]                         |
-| [Axoflow]                 | [Honeycomb.io] | [Sumo Logic]                     |
-| [Azure Data Explorer]     | [Instana]      | [TelemetryHub]                   |
-| [Coralogix]               | [Kloudfuse]    | [Teletrace]                      |
-| [Dash0]                   | [Liatrio]      | [Tracetest]                      |
-| [Datadog]                 | [Logz.io]      | [Uptrace]                        |
-| [Dynatrace]               | [New Relic]    |                                  |
+## 🏗️ Project Architecture
 
-## Contributing
+The project uses a microservices-based architecture inspired by the OpenTelemetry Astronomy Shop.
 
-To get involved with the project see our [CONTRIBUTING](CONTRIBUTING.md)
-documentation. Our [SIG Calls](CONTRIBUTING.md#join-a-sig-call) are every other
-Monday at 8:30 AM PST and anyone is welcome.
+```text
+                 ┌──────────────────────┐
+                 │      Frontend        │
+                 │    Web Application   │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │    Frontend Proxy    │
+                 └──────────┬───────────┘
+                            │
+          ┌─────────────────┼─────────────────┐
+          │                 │                 │
+    ┌─────▼─────┐     ┌─────▼─────┐     ┌─────▼─────┐
+    │ Product   │     │   Cart    │     │Recommendation│
+    │ Catalog   │     │ Service   │     │   Service  │
+    └───────────┘     └───────────┘     └────────────┘
+          │                 │                 │
+          └─────────────────┼─────────────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │   Other Microservices│
+                 │ Payment, Shipping,   │
+                 │ Currency, Email, etc.│
+                 └──────────────────────┘
 
-## Project leadership
+          Observability: OpenTelemetry
+          Monitoring: Grafana / Prometheus
+          Tracing: Jaeger
+```
 
-[Maintainers](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#maintainer)
-([@open-telemetry/demo-maintainers](https://github.com/orgs/open-telemetry/teams/demo-maintainers)):
+---
 
-- [Juliano Costa](https://github.com/julianocosta89), Datadog
-- [Mikko Viitanen](https://github.com/mviitane), Dynatrace
-- [Pierre Tessier](https://github.com/puckpuck), Honeycomb
+## ⚡ DevOps Implementations
 
-[Approvers](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#approver)
-([@open-telemetry/demo-approvers](https://github.com/orgs/open-telemetry/teams/demo-approvers)):
+### 🐳 1. Docker & Docker Compose
 
-- [Cedric Ziel](https://github.com/cedricziel) Grafana Labs
-- [Penghan Wang](https://github.com/wph95), AppDynamics
-- [Reiley Yang](https://github.com/reyang), Microsoft
-- [Roger Coll](https://github.com/rogercoll), Elastic
-- [Ziqi Zhao](https://github.com/fatsheep9146), Alibaba
+- Built container images for application microservices.
+- Worked with multi-stage Dockerfiles.
+- Created and used Docker Compose configurations.
+- Practised container lifecycle management.
+- Explored Docker networking and service communication.
 
-Emeritus:
+### ☸️ 2. Kubernetes & kind
 
-- [Austin Parker](https://github.com/austinlparker)
-- [Carter Socha](https://github.com/cartersocha)
-- [Michael Maxwell](https://github.com/mic-max)
-- [Morgan McLean](https://github.com/mtwo)
+- Created a local Kubernetes cluster using kind.
+- Worked with Pods, Deployments, Services and Namespaces.
+- Deployed microservices to Kubernetes.
+- Practised service discovery and internal communication.
+- Troubleshot container and pod deployment issues.
 
-### Thanks to all the people who have contributed
+### 🏗️ 3. Terraform
 
-[![contributors](https://contributors-img.web.app/image?repo=open-telemetry/opentelemetry-demo)](https://github.com/open-telemetry/opentelemetry-demo/graphs/contributors)
+- Used Terraform to manage Kubernetes resources.
+- Created Terraform configurations for the kind cluster.
+- Practised `terraform init`, `plan`, `apply`, and `destroy`.
+- Explored Infrastructure as Code workflows.
 
-[docs]: https://opentelemetry.io/docs/demo/
+### ⚙️ 4. CI/CD
 
-<!-- Links for Demos featuring the Astronomy Shop section -->
+- Explored GitHub Actions workflows.
+- Worked with repository-based automation.
+- Practised managing source code and deployment configurations using Git.
 
-[AlibabaCloud LogService]: https://github.com/aliyun-sls/opentelemetry-demo
-[AppDynamics]: https://www.appdynamics.com/blog/cloud/how-to-observe-opentelemetry-demo-app-in-appdynamics-cloud/
-[Aspecto]: https://github.com/aspecto-io/opentelemetry-demo
-[Axiom]: https://play.axiom.co/axiom-play-qf1k/dashboards/otel.traces.otel-demo-traces
-[Axoflow]: https://axoflow.com/opentelemetry-support-in-more-detail-in-axosyslog-and-syslog-ng/
-[Azure Data Explorer]: https://github.com/Azure/Azure-kusto-opentelemetry-demo
-[Coralogix]: https://coralogix.com/blog/configure-otel-demo-send-telemetry-data-coralogix
-[Dash0]: https://github.com/dash0hq/opentelemetry-demo
-[Datadog]: https://docs.datadoghq.com/opentelemetry/guide/otel_demo_to_datadog
-[Dynatrace]: https://www.dynatrace.com/news/blog/opentelemetry-demo-application-with-dynatrace/
-[Elastic]: https://github.com/elastic/opentelemetry-demo
-[Google Cloud]: https://github.com/GoogleCloudPlatform/opentelemetry-demo
-[Grafana Labs]: https://github.com/grafana/opentelemetry-demo
-[Guance]: https://github.com/GuanceCloud/opentelemetry-demo
-[Honeycomb.io]: https://github.com/honeycombio/opentelemetry-demo
-[Instana]: https://github.com/instana/opentelemetry-demo
-[Kloudfuse]: https://github.com/kloudfuse/opentelemetry-demo
-[Liatrio]: https://github.com/liatrio/opentelemetry-demo
-[Logz.io]: https://logz.io/learn/how-to-run-opentelemetry-demo-with-logz-io/
-[New Relic]: https://github.com/newrelic/opentelemetry-demo
-[OpenSearch]: https://github.com/opensearch-project/opentelemetry-demo
-[Sentry]: https://github.com/getsentry/opentelemetry-demo
-[ServiceNow Cloud Observability]: https://docs.lightstep.com/otel/quick-start-operator#send-data-from-the-opentelemetry-demo
-[Splunk]: https://github.com/signalfx/opentelemetry-demo
-[Sumo Logic]: https://www.sumologic.com/blog/common-opentelemetry-demo-application/
-[TelemetryHub]: https://github.com/TelemetryHub/opentelemetry-demo/tree/telemetryhub-backend
-[Teletrace]: https://github.com/teletrace/opentelemetry-demo
-[Tracetest]: https://github.com/kubeshop/opentelemetry-demo
-[Uptrace]: https://github.com/uptrace/uptrace/tree/master/example/opentelemetry-demo
+### 📊 5. Observability
+
+- Explored OpenTelemetry instrumentation.
+- Worked with distributed tracing concepts.
+- Explored Grafana, Jaeger and Prometheus.
+
+---
+
+## 📸 Project Screenshots
+
+Here are some screenshots documenting my hands-on implementation.
+
+\<p align="center">
+&#x20; \<img src="screenshots/Docker_images.png" width="48%" alt="Docker Images"/>
+&#x20; \<img src="screenshots/Docker_containers.png" width="48%" alt="Docker Containers"/>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="screenshots/arshad_Docker_compose.png" width="48%" alt="Docker Compose"/>
+&#x20; \<img src="screenshots/kind_cluster\_.png" width="48%" alt="Kubernetes kind cluster"/>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="screenshots/Services_working.png" width="75%" alt="Service connectivity verification"/>
+\</p>
+
+---
+
+## 🚀 Getting Started
+
+### 📋 Prerequisites
+
+Make sure you have the following tools installed:
+
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)
+- [kind](https://kind.sigs.k8s.io/)
+- [Terraform](https://developer.hashicorp.com/terraform/install)
+- [Git](https://git-scm.com/)
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/arshadahmedakula/cloud-native-devops-platform.git
+
+cd cloud-native-devops-platform
+```
+
+### 2️⃣ Start the Docker Compose Environment
+
+```bash
+docker compose -f arshad-compose.yml up -d
+```
+
+### 3️⃣ Verify Running Containers
+
+```bash
+docker ps
+```
+
+### 4️⃣ Stop the Environment
+
+```bash
+docker compose -f arshad-compose.yml down
+```
+
+> 💡 Kubernetes and Terraform configurations are available in their respective directories. Follow the configuration requirements before applying them.
+
+---
+
+## 📁 Repository Structure
+
+```text
+cloud-native-devops-platform/
+│
+├── .github/
+│   └── workflows/
+│
+├── kubernetes/
+│   └── Kubernetes manifests
+│
+├── screenshots/
+│   └── Implementation screenshots
+│
+├── src/
+│   └── Application microservices
+│
+├── terraform/
+│   └── kind/
+│       └── Terraform configurations
+│
+├── test/
+│   └── Integration and trace tests
+│
+├── docker-compose.yml
+├── arshad-compose.yml
+├── README.md
+└── LICENSE
+```
+
+---
+
+## 🎓 Key Learning Outcomes
+
+Through this project, I am gaining practical experience in:
+
+- Cloud-native application architecture.
+- Containerization and container orchestration.
+- Infrastructure automation using Terraform.
+- Kubernetes deployment and troubleshooting.
+- CI/CD pipeline concepts.
+- Application observability and distributed tracing.
+- Managing and documenting DevOps projects using GitHub.
+
+---
+
+## 🙏 Acknowledgements
+
+A special thanks to the **OpenTelemetry community** and all its contributors for developing and maintaining the original Astronomy Shop Demo.
+
+This repository builds upon their open-source application and retains the applicable original license and attribution.
+
+🔗 **Original Project:** [open-telemetry/opentelemetry-demo](https://github.com/open-telemetry/opentelemetry-demo)
+
+📚 **Official Documentation:** [OpenTelemetry Demo Documentation](https://opentelemetry.io/docs/demo/)
+
+---
+
+## 👨‍💻 Author
+
+\<p align="center">   \<img src="[https://img.shields.io/badge/Cloud%20Native-DevOps%20Enthusiast-326CE5?style=for-the-badge](https://img.shields.io/badge/Cloud%20Native-DevOps%20Enthusiast-326CE5?style=for-the-badge)" alt="Cloud Native DevOps"/> \</p>
+
+\<h3 align="center">Arshad Ahmed\</h3>
+
+\<p align="center">
+&#x20; \<a href="[https://github.com/arshadahmedakula](https://github.com/arshadahmedakula)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Arshad%20Ahmed-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Arshad%20Ahmed-181717?style=for-the-badge\&logo=github)" alt="GitHub Profile"/>
+&#x20; \</a>
+\</p>
+
+\<p align="center">
+&#x20; ⭐ If you find this project useful, feel free to explore and learn from it!
+\</p>
+
+---
+
+\<p align="center">
+&#x20; \<b>Built with curiosity, hands-on practice, and a passion for Cloud Native DevOps.\</b>
+\</p>
