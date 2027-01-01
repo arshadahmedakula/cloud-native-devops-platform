@@ -1,0 +1,56 @@
+
+name: product-catalog-cd
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "kubernetes/productcatalog/**"
+      - "kubernetes/serviceaccount.yaml"
+      - ".github/workflows/product-catalog_cd.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: product-catalog-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Product Catalog to Kind
+    runs-on: [self-hosted, macOS, ARM64]
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Verify Kubernetes connection
+        run: |
+          kubectl config use-context kind-devops-lab
+          kubectl cluster-info
+          kubectl get nodes
+
+      - name: Deploy ServiceAccount
+        run: |
+          kubectl apply -f kubernetes/serviceaccount.yaml
+
+      - name: Deploy Product Catalog Service
+        run: |
+          kubectl apply -f kubernetes/productcatalog/svc.yaml
+
+      - name: Deploy Product Catalog
+        run: |
+          kubectl apply -f kubernetes/productcatalog/deploy.yaml
+
+      - name: Verify rollout
+        run: |
+          kubectl rollout status \
+            deployment/opentelemetry-demo-productcatalogservice \
+            --timeout=180s
+
+      - name: Verify Product Catalog Pod
+        run: |
+          kubectl get pods -l \
+            opentelemetry.io/name=opentelemetry-demo-productcatalogservice
