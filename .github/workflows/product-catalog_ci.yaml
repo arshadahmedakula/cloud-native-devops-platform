@@ -1,83 +1,116 @@
-#CI for Product catalog Service
+# CI for Product Catalog Service
 
 name: product-catalog-ci
 
-on: 
-    pull_request:
-        branches:
-        - main
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v4
-            - name: Setup Go 1.22
-              uses: actions/setup-go@v2
-              with:
-                go-version: 1.22
-            - name: Build
-              run: |
-                cd src/product-catalog
-                go mod download
-                go build -o product-catalog-service main.go
-            - name: unit tests
-              run: |
-                cd src/product-catalog
-                go test ./...
-    code-quality:
-        runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v4
-            - name: Setup Go 1.22
-              uses: actions/setup-go@v2
-              with:
-                go-version: 1.22
-            - name: Run golangci-lint
-              uses: golangci/golangci-lint-action@v6
-              with:
-                version: v1.55.2
-                run: golangci-lint run
-                working-directory: src/product-catalog
-    docker:
-        runs-on: ubuntu-latest
-        needs: build
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v4
-            - name: Setup Docker Buildx
-              uses: docker/setup-buildx-action@v2
-            - name: Login to DockerHub
-              uses: docker/login-action@v2
-              with:
-                username: ${{ secrets.DOCKER_USERNAME }}
-                password: ${{ secrets.DOCKER_TOKEN }}
-            - name: Build and Push Docker Image
-              uses: docker/build-push-action@v5
-              with:
-                context: ./src/product-catalog
-                push: true
-                file: ./src/product-catalog/Dockerfile
-                tags: ${{ secrets.DOCKER_USERNAME }}/product-catalog-service:${{ github.run_id }} 
-    updatek8s:
-        runs-on: ubuntu-latest
-        needs: docker
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v4
-              with:
-                token: ${{ secrets.GITHUB_TOKEN }}            
-            - name: update tags in k8s deployment file
-              run: |
-                sed -i "s|image: .*|image: ${{ secrets.DOCKER_USERNAME }}/product-catalog-service:${{ github.run_id }}|"/' kubernetes/product-catalog/deployment.yaml'
-            - name: Commit and Push changes
-              run: |
-                git config --global user.name "arshadahmedakula"
-                git config --global user.email "arshadcreate7@gmail.com"
-                git add kubernetes/product-catalog/deployment.yaml
-                git commit -m "Update image tag to ${{ github.run_id }}"
-                git push origin main
+      - name: Setup Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Build
+        working-directory: src/product-catalog
+        run: |
+          go mod download
+          go build -o product-catalog-service main.go
+
+      - name: Unit tests
+        working-directory: src/product-catalog
+        run: go test ./...
+
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: v1.55.2
+          working-directory: src/product-catalog
+
+  docker:
+    runs-on: ubuntu-latest
+    needs:
+      - build
+  
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./src/product-catalog
+          push: true
+          file: ./src/product-catalog/Dockerfile
+          tags: ${{ secrets.DOCKER_USERNAME }}/product-catalog-service:${{ github.run_id }}
+
+  updatek8s:
+    runs-on: ubuntu-latest
+    needs: docker
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Update Kubernetes image tag
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          IMAGE_TAG: ${{ github.run_id }}
+        run: |
+          sed -i "s|image: .*|image: ${DOCKER_USERNAME}/product-catalog-service:${IMAGE_TAG}|" kubernetes/productcatalog/deploy.yaml
+
+      - name: Create Kubernetes update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/update-product-catalog-image
+          base: main
+          add-paths: kubernetes/productcatalog/deploy.yaml
+          commit-message: "ci: update product catalog image tag"
+          title: "ci: update product catalog Kubernetes image"
+          body: |
+            This pull request updates the Product Catalog Kubernetes deployment
+            to use the Docker image generated by GitHub Actions.
+
+            Image tag: ${{ github.run_id }} ruby -e "require 'yaml'; YAML.load_file('.github/workflows/product-catalog_ci.yaml'); puts 'YAML syntax OK'"
